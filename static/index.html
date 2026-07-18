@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple E-commerce App</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">FastAPI E-commerce</p>
+          <h1>Simple storefront demo</h1>
+          <p>Log in or register, add products, and place a checkout order from the browser.</p>
+        </div>
+
+        <div class="hero-actions">
+          <span id="session-status">Not signed in</span>
+          <button id="logout-button" class="button button-secondary hidden">Logout</button>
+        </div>
+      </header>
+
+      <section class="status-bar hidden" id="status-bar"></section>
+
+      <section class="grid auth-grid" id="auth-section">
+        <article class="panel">
+          <h2>Login</h2>
+          <form id="login-form" class="form-card">
+            <label>
+              Username
+              <input name="username" type="text" required />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit" class="button">Sign in</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <h2>Register</h2>
+          <form id="register-form" class="form-card">
+            <label>
+              Username
+              <input name="username" type="text" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit" class="button">Create account</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="panel" id="product-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Products</h2>
+            <p>Browse available items, or add a new product when logged in.</p>
+          </div>
+          <a href="/docs" class="button button-secondary">API Docs</a>
+        </div>
+
+        <div class="grid product-grid">
+          <article class="product-list">
+            <h3>Available products</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                </tr>
+              </thead>
+              <tbody id="products-table"></tbody>
+            </table>
+          </article>
+
+          <article class="product-form" id="product-form-panel">
+            <h3>Add product</h3>
+            <form id="product-form" class="form-card">
+              <label>
+                Name
+                <input name="name" type="text" required />
+              </label>
+              <label>
+                Description
+                <input name="description" type="text" />
+              </label>
+              <label>
+                Price
+                <input name="price" type="number" step="0.01" min="0" required />
+              </label>
+              <label>
+                Stock
+                <input name="stock" type="number" min="0" required />
+              </label>
+              <button type="submit" class="button">Add product</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid order-grid hidden" id="order-section">
+        <article class="panel">
+          <h2>Place an order</h2>
+          <form id="order-form" class="form-card">
+            <label>
+              Product
+              <select id="order-product" name="product_id" required></select>
+            </label>
+            <label>
+              Quantity
+              <input id="order-quantity" name="quantity" type="number" min="1" value="1" required />
+            </label>
+            <button type="submit" class="button">Checkout</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <h2>Your orders</h2>
+          <div id="orders-list" class="orders-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
