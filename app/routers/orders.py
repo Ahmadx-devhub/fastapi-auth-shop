@@ -28,14 +28,17 @@ def create_order(
         if not product:
             db.rollback()
             raise HTTPException(status_code=404, detail=f"Product {item.product_id} not found")
-        if product.stock < item.quantity:
+        reserved = db.query(models.Product).filter(
+            models.Product.id == item.product_id, models.Product.stock >= item.quantity,
+        ).update({models.Product.stock: models.Product.stock - item.quantity},
+                 synchronize_session=False)
+        if reserved != 1:
             db.rollback()
             raise HTTPException(
                 status_code=400,
-                detail=f"Not enough stock for product '{product.name}' (available: {product.stock})",
+                detail=f"Not enough stock for product '{product.name}'",
             )
 
-        product.stock -= item.quantity
         line_total = product.price * item.quantity
         total += line_total
 

@@ -1,6 +1,6 @@
 from typing import List
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from .. import models, schemas, auth
@@ -10,8 +10,19 @@ router = APIRouter(prefix="/products", tags=["products"])
 
 
 @router.get("/", response_model=List[schemas.ProductOut])
-def list_products(db: Session = Depends(get_db)):
-    return db.query(models.Product).all()
+def list_products(
+    db: Session = Depends(get_db),
+    q: str = Query("", max_length=100),
+    in_stock: bool = False,
+    offset: int = Query(0, ge=0),
+    limit: int | None = Query(None, ge=1, le=100),
+):
+    query = db.query(models.Product)
+    if q.strip():
+        query = query.filter(models.Product.name.icontains(q.strip(), autoescape=True))
+    if in_stock:
+        query = query.filter(models.Product.stock > 0)
+    return query.order_by(models.Product.id).offset(offset).limit(limit).all()
 
 
 @router.get("/{product_id}", response_model=schemas.ProductOut)
