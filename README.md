@@ -1,5 +1,15 @@
 # Simple E-commerce API (FastAPI + SQL)
 
+## Before running the app
+
+Set a unique signing key in the environment of every API worker. Use the same value across workers for one deployment. For a temporary local session run this in Bash before starting the server.
+
+```bash
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+```
+
+Keep the value outside Git. Changing it signs everyone out. Back up any existing local SQLite data outside the checkout before pulling updates.
+
 A minimal FastAPI project demonstrating:
 - **Login/authentication** with JWT (register, login, "who am I")
 - A simple **e-commerce backend**: products and orders, stored in a SQL database (SQLite by default)
@@ -99,8 +109,10 @@ A SQLite file `ecommerce.db` will be created automatically in the project folder
 
 ## Notes on going to production
 
-- **Secret key**: change `SECRET_KEY` in `app/auth.py` and load it from an environment variable instead of hardcoding it.
+- Set `SECRET_KEY` in the process environment. Never commit it.
 - **Database**: swap the SQLite URL in `app/database.py` for Postgres/MySQL (e.g. `postgresql://user:pass@host/db`) and remove the SQLite-only `connect_args`.
 - **Migrations**: this demo calls `Base.metadata.create_all()` on startup for simplicity. For production, use [Alembic](https://alembic.sqlalchemy.org/) migrations instead.
 - **CORS**: if you'll call this API from a browser-based frontend on a different origin, add `fastapi.middleware.cors.CORSMiddleware`.
 - **Permissions**: currently any logged-in user can create/edit/delete any product. In a real store you'd likely restrict that to admin/staff accounts.
+
+Product search supports `GET /products/?q=tea&in_stock=true&offset=0&limit=20`.

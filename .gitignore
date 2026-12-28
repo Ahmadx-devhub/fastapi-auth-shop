@@ -1,0 +1,9 @@
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
