@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta
 from typing import Optional
 
@@ -10,8 +11,10 @@ from sqlalchemy.orm import Session
 from . import models
 from .database import get_db
 
-# NOTE: In a real project, load SECRET_KEY from an environment variable / secrets manager.
-SECRET_KEY = "CHANGE_ME_TO_A_RANDOM_SECRET_IN_PRODUCTION"
+SECRET_KEY = os.environ.get("SECRET_KEY", "").strip()
+if len(SECRET_KEY) < 32:
+    raise RuntimeError("Set SECRET_KEY to a fresh random secret of at least 32 characters")
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 
 
