@@ -69,12 +69,11 @@ function renderProducts() {
 
   state.products.forEach((product) => {
     const row = document.createElement("tr");
-    row.innerHTML = `
-      <td>${product.id}</td>
-      <td>${product.name}</td>
-      <td>$${product.price.toFixed(2)}</td>
-      <td>${product.stock}</td>
-    `;
+    for (const value of [product.id, product.name, "$" + product.price.toFixed(2), product.stock]) {
+      const cell = document.createElement("td");
+      cell.textContent = String(value);
+      row.appendChild(cell);
+    }
     elements.productsTable.appendChild(row);
 
     const option = document.createElement("option");
